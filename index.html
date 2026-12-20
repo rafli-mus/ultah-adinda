@@ -47,7 +47,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 @keyframes rise{to{transform:translateY(-130vh) translateX(var(--dx))}}
 
 /* cake */
-.cake{position:relative;width:240px;height:200px;margin-top:84px}
+.cake{position:relative;width:240px;height:200px;margin-top:84px;margin-bottom:110px}
 .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
 .l1{bottom:0;width:240px;height:80px;background:linear-gradient(#ffb3cc,#e87aa3)}
 .l2{bottom:72px;width:190px;height:70px;background:linear-gradient(#fff1d6,#f5cf96)}
@@ -67,6 +67,17 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 .candle.out .flame{animation:none;opacity:0;transition:.4s}
 .smoke{position:absolute;left:50%;top:-30px;width:8px;height:8px;border-radius:50%;background:#fff6;animation:smoke 1.4s forwards}
 @keyframes smoke{to{transform:translate(-10px,-60px) scale(3);opacity:0}}
+.half{position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.9,.3,1.3)}
+.hl{clip-path:inset(-40px 50% 0 -20px)}.hr{clip-path:inset(-40px -20px 0 50%)}
+.cake.cut .hl{transform:translateX(-22px) rotate(-4deg)}.cake.cut .hr{transform:translateX(22px) rotate(4deg)}
+.cake.cut .candles{opacity:0;transition:.4s}
+.cake.cuttable{cursor:pointer;animation:pulse 1.4s infinite}
+.knife{position:absolute;left:50%;top:-120px;font-size:64px;transform:translateX(-30%) rotate(135deg);opacity:0;z-index:6;pointer-events:none}
+.cake.cutting .knife{animation:knife 1.1s ease-in-out forwards}
+@keyframes knife{0%{opacity:0;top:-120px}25%{opacity:1;top:-90px}70%{opacity:1;top:60px}100%{opacity:0;top:20px}}
+.slice{position:absolute;left:50%;bottom:20px;font-size:84px;transform:translate(-50%,0) scale(0);z-index:5;pointer-events:none;filter:drop-shadow(0 10px 14px #0008)}
+.cake.cut .slice{animation:slice 1.1s cubic-bezier(.2,1.5,.4,1) .5s forwards}
+@keyframes slice{to{transform:translate(-50%,130px) scale(1) rotate(-8deg)}}
 #wish{font-family:'Dancing Script';font-size:40px;color:var(--gold);min-height:50px;margin-top:20px}
 
 /* gallery */
@@ -100,9 +111,16 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 
 
 /* lock / countdown */
-#sL .lockpic{position:relative;width:120px;height:120px;margin-bottom:18px}
-#sL .lockpic img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:blur(7px) brightness(.8);border:3px solid #ffc2d655}
-#sL .lockpic b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;transition:transform .6s}
+.gift{position:relative;width:150px;height:140px;margin-bottom:22px;animation:shake 2.6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-7deg)}78%{transform:rotate(7deg)}82%{transform:rotate(-5deg)}86%{transform:rotate(4deg)}90%{transform:rotate(0)}}
+.gift .box{position:absolute;bottom:0;left:12px;width:126px;height:92px;border-radius:8px;background:linear-gradient(90deg,transparent 43%,#ffd98a 43% 57%,transparent 57%),linear-gradient(#ff8fb8,#d94f8a);box-shadow:0 14px 30px #0007,inset 0 -10px 0 #0001}
+.gift .lid{position:absolute;top:22px;left:0;width:150px;height:32px;border-radius:8px;z-index:2;background:linear-gradient(90deg,transparent 44%,#ffd98a 44% 56%,transparent 56%),linear-gradient(#ffb0cf,#ff8fb8);box-shadow:0 4px 8px #0004;transition:transform 1s cubic-bezier(.3,1.4,.5,1),opacity 1s}
+.gift .bow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);font-size:52px}
+.gift .lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-40%);font-size:34px;transition:.6s}
+.gift:after{content:"";position:absolute;left:50%;top:40px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 60px 30px #ffd98a55;transform:translateX(-50%);animation:twk 1.6s ease-in-out infinite alternate}
+#sL.opening .gift{animation:none}
+#sL.opening .gift .lid{transform:translate(40px,-160px) rotate(35deg);opacity:0}
+#sL.opening .gift .lk{transform:translate(-50%,-40%) scale(2);opacity:0}
 #sL h2{font-family:'Dancing Script';font-size:40px;color:var(--rose)}
 #sL .sub{opacity:.8;font-size:14px;margin-top:6px}
 .clock{display:flex;gap:10px;margin-top:26px}
@@ -110,8 +128,6 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 .clock span{display:block;font:600 34px Poppins;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px #ffd98a66}
 .clock small{font-size:11px;letter-spacing:2px;opacity:.7;text-transform:uppercase}
 .clock .hide{display:none}
-#sL.opening .lockpic b{transform:scale(1.8) rotate(-20deg);opacity:0;transition:.8s}
-#sL.opening .lockpic img{filter:none;transition:filter 1.2s}
 #sL .when{margin-top:22px;font-size:13px;opacity:.65}
 /* ===== MERIAH ===== */
 #aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.55;filter:blur(60px)}
@@ -153,6 +169,32 @@ body.party #bunting{top:0}
 .marq img{width:120px;height:150px;object-fit:cover;border-radius:10px;border:4px solid #fff;transform:rotate(var(--r));box-shadow:0 8px 20px #0007}
 @keyframes mq{to{transform:translateX(-50%)}}
 #s6 h2{animation:shine 3s linear infinite;background:linear-gradient(90deg,#ffc2d6,#ffd98a,#ffc2d6);background-size:200%;-webkit-background-clip:text;color:transparent}
+/* ===== IG-style ending ===== */
+#s6{justify-content:flex-start;overflow-y:auto;padding:62px 16px 40px}
+#s6>*{flex-shrink:0}
+#s6 h2{font-size:clamp(40px,11vw,60px)!important}
+#s6 .quote{margin-top:0!important;font-size:24px!important}
+.igpost{width:min(92vw,380px);margin-top:14px;background:#fff;color:#111;border-radius:14px;text-align:left;box-shadow:0 20px 50px #0009;overflow:hidden;flex-shrink:0;animation:popIn .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes popIn{from{transform:scale(.6) translateY(40px);opacity:0}}
+.ighead{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ighead img{width:38px;height:38px;border-radius:50%;object-fit:cover;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.ighead b{font-size:14px}.ighead small{display:block;font-size:11px;color:#666}
+.vf{display:inline-flex;width:14px;height:14px;border-radius:50%;background:#0095f6;color:#fff;font-size:9px;align-items:center;justify-content:center;vertical-align:1px}
+.dots{margin-left:auto;color:#333}
+.igwrap{position:relative}
+.igslides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.igslides::-webkit-scrollbar{display:none}
+.igslides img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:center}
+.bigheart{position:absolute;left:50%;top:50%;font-size:96px;transform:translate(-50%,-50%) scale(0);pointer-events:none;filter:drop-shadow(0 4px 14px #0006)}
+.bigheart.go{animation:bh .9s ease forwards}
+@keyframes bh{30%{transform:translate(-50%,-50%) scale(1.15)}50%{transform:translate(-50%,-50%) scale(.95)}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.igcount{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
+.igdots{display:flex;justify-content:center;gap:4px;padding-top:8px}
+.igdots i{width:6px;height:6px;border-radius:50%;background:#ccc}.igdots i.on{background:#0095f6}
+.igact{display:flex;gap:14px;font-size:24px;padding:2px 12px 4px;margin-top:-14px}
+.igact span{cursor:pointer;transition:transform .2s}.igact span:active{transform:scale(1.3)}
+.iglikes,.igcap,.igcom{font-size:13px;padding:2px 12px;line-height:1.4}
+.igcom{color:#333}.igtime{font-size:10px;color:#999;padding:6px 12px 12px;letter-spacing:.5px}
 #music{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:18px;display:none;cursor:pointer;backdrop-filter:blur(6px)}
 </style>
 </head>
@@ -166,7 +208,7 @@ body.party #bunting{top:0}
 
 <!-- L. Lock (countdown) -->
 <section class="scene" id="sL">
-  <div class="lockpic"><img src="foto/profil.jpg" alt=""><b id="lockIco">🔒</b></div>
+  <div class="gift" id="gift"><div class="lid"><span class="bow">🎀</span></div><div class="box"><b class="lk">🔒</b></div></div>
   <h2 id="lockTitle">Sabar dulu ya, Dinda 🤍</h2>
   <p class="sub" id="lockSub">kadonya baru bisa dibuka pas hari ulang tahunmu</p>
   <div class="clock" id="clock">
@@ -213,10 +255,12 @@ body.party #bunting{top:0}
 <section class="scene" id="s3">
   <h3 class="script" style="font-size:38px;color:var(--rose)">Make a wish dulu…</h3>
   <p class="hint" id="cakeHint">tap lilin angka 21-nya, atau tiup ke mic 🌬️</p>
-  <div class="cake">
+  <div class="cake" id="cake">
     <div class="candles" id="candles"></div>
-    <div class="layer l2"><div class="drip"></div></div>
-    <div class="layer l1"><div class="drip"></div></div>
+    <div class="half hl"><div class="layer l2"><div class="drip"></div></div><div class="layer l1"><div class="drip"></div></div></div>
+    <div class="half hr"><div class="layer l2"><div class="drip"></div></div><div class="layer l1"><div class="drip"></div></div></div>
+    <div class="knife">🔪</div>
+    <div class="slice">🍰</div>
   </div>
   <div id="wish"></div>
   <button class="btn" data-next="4" id="toGallery" style="visibility:hidden">Lanjut 📸</button>
@@ -242,8 +286,20 @@ body.party #bunting{top:0}
 
 <!-- 6. End -->
 <section class="scene" id="s6">
-  <h2 class="script">Happy 21st, Dinda! ✨</h2>
+  <h2 class="script">Happy 21st, Dinda!</h2>
   <div class="quote" id="quote"></div>
+  <div class="igpost">
+    <div class="ighead"><img src="foto/profil.jpg" alt=""><div><b>adinda.zzhrr <span class="vf">✓</span></b><small>📍 21.12.2026 · birthday mode on</small></div><span class="dots">•••</span></div>
+    <div class="igwrap"><div class="igslides" id="igslides"></div><div class="bigheart" id="bigheart">❤️</div><div class="igcount" id="igcount"></div></div>
+    <div class="igdots" id="igdots"></div>
+    <div class="igact"><span id="likeBtn">🤍</span><span>💬</span><span>📤</span><span style="margin-left:auto">🔖</span></div>
+    <div class="iglikes">Disukai oleh <b>rafli</b> dan <b id="likes">0</b> <b>lainnya</b></div>
+    <div class="igcap"><b>adinda.zzhrr</b> officially 21 🎂 grace in every season ✨</div>
+    <div class="igcom"><b>rafli</b> happy birthday dindaa!! traktirannya ditunggu 😋🎉</div>
+    <div class="igcom"><b>satu.dunia</b> HBD DINDAAA 🎂🎂🎂</div>
+    <div class="igtime">BARU SAJA</div>
+  </div>
+  <p class="hint">geser fotonya · tap 2x buat like 💗</p>
   <div class="marq"><div id="mini"></div></div>
   <button class="btn" onclick="location.reload()">Ulangi 🔁</button>
 </section>
@@ -266,32 +322,21 @@ const CONFIG = {
     { file: "foto/1.jpg", caption: "grace in every season 𓂃", lokasi: "💗 happy 21st!" },
   ],
   surat:
-`Haii Dindaa! 🎉🎂
+`Dindaa,
 
-SELAMAT ULANG TAHUN!! 🥳
-Akhirnya hari kamu datang juga, hari di mana kamu boleh jadi pusat dunia seharian penuh, no debat 😤✨
+Selamat ulang tahun yaa! Akhirnya 21 juga, pas di tanggal 21 pula. Keren sih wkwk.
 
-Aku ga tau harus mulai dari mana, jadi aku mulai dari yang paling jujur aja: makasih ya udah jadi teman yang seru, yang baik, dan yang bikin hari-hari biasa jadi ga ngebosenin 🤍
+Jujur aku bingung mau nulis apa, soalnya biasanya cuma ngucapin lewat chat doang. Tapi kali ini pengen bikin yang beda aja, jadi ya beginilah hasilnya. Semoga kamu suka.
 
-Dan tahun ini spesial banget: kamu 21 tahun, pas di tanggal 21! 🎂 Golden birthday katanya, jadi harus dirayain dua kali lipat 🥳
+Tadi sempet liat-liat IG kamu buat nyari foto, terus kaget sendiri. Mainnya jauh juga ya, Teluk Ijo, Tumpak Sewu, sampe naik ke Ijen segala. Pantes bio kamu "grace in every season", cocok.
 
-Btw aku liat-liat IG kamu… ya ampun ini orang jalan-jalannya ga ada obat 😭
-Ke pantai iya 🌊, ngejar air terjun sampe ketemu pelangi iya 🌈, naik gunung iya ⛰️, nembus kabut kawah juga iya ☁️
-Kamu tuh kayak bio kamu sendiri: "grace in every season". Mau panas, hujan, berkabut, tetep cantik, tetep kalem, tetep bersinar ✨
+Doaku simpel aja: sehat terus, urusannya dilancarin, dan tahun ini banyak hal baik yang dateng ke kamu. Sisanya kamu doain sendiri ya, kamu pasti lebih tau maunya apa.
 
-Jadi di umur yang baru ini aku cuma mau doain:
-🌷 semoga sehat terus biar jalan-jalannya makin jauh
-🌷 semoga semua yang lagi kamu perjuangin pelan-pelan jadi nyata
-🌷 semoga hatimu selalu adem, kayak laut sore yang kamu foto itu
-🌷 semoga dikelilingi orang-orang yang sayang sama kamu
-🌷 dan semoga senyummu yang di foto pantai itu ga pernah ilang 😊
+Makasih udah jadi temen yang asik. Jangan berubah ya.
 
-Kalau ada hari yang berat, inget ya: kamu udah ngelewatin banyak musim dan kamu tetep berdiri. Kamu hebat, serius.
+Oh iya, traktirannya jangan lupa. Ga nerima alasan.
 
-Udah ah, nanti kepanjangan kayak skripsi 🤭
-Sekali lagi, happy birthday, Dinda! Have the best year ever, dan jangan lupa traktirannya yaa 🍰👀
-
-— dari temanmu, Rafli ✨`,
+Rafli`,
   quote: "grace in every season 𓂃",
 };
 /* ============================================================== */
@@ -374,8 +419,8 @@ const onEnter = {
   3(){ buildCake(); },
   4(){ buildDeck(); },
   5(){},
-  6(){ $('#quote').textContent = CONFIG.quote; hearts(14); confetti(200);
-       const u=[...new Set(CONFIG.foto.map(f=>f.file))]; $('#mini').innerHTML = [...u,...u].map((f,i)=>`<img src="${f}" style="--r:${i%2?3:-3}deg">`).join(''); emojiRain(12); let k=0; const iv=setInterval(()=>{ firework(); firework(); if(++k>6) clearInterval(iv); },500); },
+  6(){ $('#quote').textContent = CONFIG.quote; confetti(200);
+       const u=[...new Set(CONFIG.foto.map(f=>f.file))]; buildIG(u); $('#mini').innerHTML = [...u,...u].map((f,i)=>`<img src="${f}" style="--r:${i%2?3:-3}deg">`).join(''); emojiRain(12); let k=0; const iv=setInterval(()=>{ firework(); firework(); if(++k>6) clearInterval(iv); },500); },
 };
 
 /* ---------- cake ---------- */
@@ -390,7 +435,11 @@ function blow(c){ if (c.classList.contains('out')) return; c.classList.add('out'
 async function done(){
   micStream && micStream.getTracks().forEach(t=>t.stop());
   $('#cakeHint').textContent = ''; confetti(250); hearts(); await sleep(500);
-  $('#wish').textContent = 'semoga semua doamu terkabul 🤍'; await sleep(1200); $('#toGallery').style.visibility='visible';
+  $('#wish').textContent = 'yeay! sekarang potong kuenya 🔪';
+  const cake = $('#cake'); cake.classList.add('cuttable');
+  cake.onclick = async () => { cake.onclick = null; cake.classList.remove('cuttable'); cake.classList.add('cutting'); $('#wish').textContent='';
+    await sleep(800); cake.classList.add('cut'); confetti(200, innerWidth/2, innerHeight*.55); firework(innerWidth*.3,innerHeight*.3); firework(innerWidth*.7,innerHeight*.25);
+    await sleep(1400); $('#wish').textContent = 'potongan pertama buat kamu 🍰'; await sleep(1200); $('#toGallery').style.visibility='visible'; };
 }
 async function listenMic(){
   try{ micStream = await navigator.mediaDevices.getUserMedia({audio:true});
@@ -420,6 +469,23 @@ function next(p, dir){
 }
 function count(){ $('#counter').textContent = `${Math.min(idx+1,CONFIG.foto.length)} / ${CONFIG.foto.length}`; }
 
+/* ---------- IG post ---------- */
+let liked=false;
+function buildIG(u){
+  const sl=$('#igslides'), dots=$('#igdots');
+  sl.innerHTML=u.map(f=>`<img src="${f}" alt="">`).join(''); dots.innerHTML=u.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  const upd=()=>{ const i=Math.round(sl.scrollLeft/sl.clientWidth); [...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j)); $('#igcount').textContent=`${i+1}/${u.length}`; };
+  sl.onscroll=upd; upd();
+  const like=()=>{ const h=$('#bigheart'); h.classList.remove('go'); void h.offsetWidth; h.classList.add('go');
+    if(!liked){ liked=true; $('#likeBtn').textContent='❤️'; target+=1; } hearts(10); };
+  let last=0; sl.addEventListener('pointerup',()=>{ const t=Date.now(); if(t-last<320) like(); last=t; });
+  $('#likeBtn').onclick=like;
+  let target=2112005, cur=0; const t0=performance.now();
+  const run=(t)=>{ const k=Math.min(1,(t-t0)/2500); cur=Math.floor(target*(1-Math.pow(1-k,3))); $('#likes').textContent=cur.toLocaleString('id-ID'); if(k<1) requestAnimationFrame(run); else $('#likes').textContent=target.toLocaleString('id-ID'); };
+  requestAnimationFrame(run);
+  let i=0; setInterval(()=>{ if(sl.matches(':hover')) return; i=(Math.round(sl.scrollLeft/sl.clientWidth)+1)%u.length; sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'}); }, 3200);
+}
+
 /* ---------- letter ---------- */
 $('#env').onclick = async () => {
   if ($('#env').classList.contains('open')) return;
@@ -443,7 +509,7 @@ async function syncTime(){
 const now = () => Date.now() + offset;
 const pad = n => String(n).padStart(2,'0');
 async function startLock(target){
-  show('L');
+  show('L'); startParty();
   const tick = async () => {
     let ms = target - now();
     if (ms <= 0){ $('#sL').classList.add('opening'); $('#lockTitle').textContent='Udah waktunya! 🎉'; $('#lockSub').textContent='';
