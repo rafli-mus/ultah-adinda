@@ -86,6 +86,8 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 .polaroid{position:absolute;inset:0;background:#fffdf8;padding:12px 12px 64px;border-radius:6px;box-shadow:0 18px 40px #0008;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;cursor:grab;touch-action:pan-y}
 .polaroid .ph{width:100%;height:100%;background:#eee center/cover;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#b88;font-size:14px}
 .polaroid p{position:absolute;bottom:14px;left:0;right:0;font-family:Caveat;font-size:24px;color:var(--ink)}
+.polaroid .ph{animation:develop 1.6s ease both}
+@keyframes develop{from{filter:brightness(2.2) saturate(0) blur(4px)}to{filter:none}}
 .polaroid.gone{opacity:0;pointer-events:none}
 .tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:#ffe6eecc;transform:rotate(-4deg)}
 #counter{margin-top:16px;font-size:13px;opacity:.7}
@@ -314,12 +316,11 @@ const CONFIG = {
   umur: 21,
   // taruh foto di folder foto/ lalu tulis nama file + captionnya
   foto: [
-    { file: "foto/1.jpg", caption: "the prettiest smile ✨", lokasi: "📍 Teluk Ijo, Banyuwangi" },
-    { file: "foto/2.jpg", caption: "ada pelangi, kayak kamu 🌈", lokasi: "📍 Tumpak Sewu" },
-    { file: "foto/3.jpg", caption: "jalan-jalan terus yaa ⛰️", lokasi: "📍 explore mode: on" },
-    { file: "foto/4.jpg", caption: "ILY from 2769 MDPL 🤍", lokasi: "📍 Kawah Ijen" },
-    { file: "foto/5.jpg", caption: "tenang kayak laut sore 🌊", lokasi: "📍 sunset somewhere" },
-    { file: "foto/1.jpg", caption: "grace in every season 𓂃", lokasi: "💗 happy 21st!" },
+    { file: "foto/d2.jpg", caption: "anak gunung beneran 🇮🇩", lokasi: "📍 Puncak Lemongan · 1676 MDPL" },
+    { file: "foto/1.jpg",  caption: "the prettiest smile ✨",   lokasi: "📍 Teluk Ijo, Banyuwangi" },
+    { file: "foto/d1.jpg", caption: "berkabut tapi tetep keren 📸", lokasi: "📍 Tumpak Sewu" },
+    { file: "foto/d3.jpg", caption: "ILY from 2769 MDPL 🤍",   lokasi: "📍 Kawah Ijen" },
+    { file: "foto/d4.jpg", caption: "senyum paling adem 🌊",    lokasi: "💗 happy 21st, Dinda!" },
   ],
   surat:
 `Dindaa,
@@ -328,7 +329,7 @@ Selamat ulang tahun yaa! Akhirnya 21 juga, pas di tanggal 21 pula. Keren sih wkw
 
 Jujur aku bingung mau nulis apa, soalnya biasanya cuma ngucapin lewat chat doang. Tapi kali ini pengen bikin yang beda aja, jadi ya beginilah hasilnya. Semoga kamu suka.
 
-Tadi sempet liat-liat IG kamu buat nyari foto, terus kaget sendiri. Mainnya jauh juga ya, Teluk Ijo, Tumpak Sewu, sampe naik ke Ijen segala. Pantes bio kamu "grace in every season", cocok.
+Tadi sempet liat-liat IG kamu buat nyari foto, terus kaget sendiri. Mainnya jauh juga ya, Teluk Ijo, Tumpak Sewu, Ijen, sampe muncak Lemongan segala. Pantes bio kamu "grace in every season", cocok.
 
 Doaku simpel aja: sehat terus, urusannya dilancarin, dan tahun ini banyak hal baik yang dateng ke kamu. Sisanya kamu doain sendiri ya, kamu pasti lebih tau maunya apa.
 
