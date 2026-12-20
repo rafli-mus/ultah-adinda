@@ -90,6 +90,21 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 .mini{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px;max-width:520px}
 .mini div{width:74px;height:74px;border-radius:50%;background:#fff3 center/cover;border:3px solid var(--rose);box-shadow:0 4px 18px #0006}
 
+
+/* lock / countdown */
+#sL .lockpic{position:relative;width:120px;height:120px;margin-bottom:18px}
+#sL .lockpic img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:blur(7px) brightness(.8);border:3px solid #ffc2d655}
+#sL .lockpic b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;transition:transform .6s}
+#sL h2{font-family:'Dancing Script';font-size:40px;color:var(--rose)}
+#sL .sub{opacity:.8;font-size:14px;margin-top:6px}
+.clock{display:flex;gap:10px;margin-top:26px}
+.clock div{min-width:74px;padding:14px 6px 10px;border-radius:16px;background:#ffffff12;border:1px solid #ffc2d633;backdrop-filter:blur(6px)}
+.clock span{display:block;font:600 34px Poppins;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px #ffd98a66}
+.clock small{font-size:11px;letter-spacing:2px;opacity:.7;text-transform:uppercase}
+.clock .hide{display:none}
+#sL.opening .lockpic b{transform:scale(1.8) rotate(-20deg);opacity:0;transition:.8s}
+#sL.opening .lockpic img{filter:none;transition:filter 1.2s}
+#sL .when{margin-top:22px;font-size:13px;opacity:.65}
 #music{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:18px;display:none;cursor:pointer;backdrop-filter:blur(6px)}
 </style>
 </head>
@@ -99,8 +114,22 @@ body{font-family:Poppins,sans-serif;color:#fff;background:radial-gradient(ellips
 <button id="music" title="Musik">♫</button>
 <audio id="song" loop preload="auto"></audio>
 
+<!-- L. Lock (countdown) -->
+<section class="scene" id="sL">
+  <div class="lockpic"><img src="foto/profil.jpg" alt=""><b id="lockIco">🔒</b></div>
+  <h2 id="lockTitle">Sabar dulu ya, Dinda 🤍</h2>
+  <p class="sub" id="lockSub">kadonya baru bisa dibuka pas hari ulang tahunmu</p>
+  <div class="clock" id="clock">
+    <div id="cD"><span>0</span><small>hari</small></div>
+    <div><span id="cH">00</span><small>jam</small></div>
+    <div><span id="cM">00</span><small>menit</small></div>
+    <div><span id="cS">00</span><small>detik</small></div>
+  </div>
+  <p class="when">terbuka 21 Desember · 00.00 WIB</p>
+</section>
+
 <!-- 0. Gate -->
-<section class="scene on" id="s0">
+<section class="scene" id="s0">
   <div class="avatar"><img src="foto/profil.jpg" alt=""><span>💌</span></div>
   <h2>Ada sesuatu buat kamu, <b id="gateName"></b></h2>
   <button class="btn" id="openBtn">Buka ✨</button>
@@ -190,10 +219,10 @@ Semoga hari ini penuh senyum, dan tahun ini jadi tahun terbaikmu sejauh ini.
 /* ============================================================== */
 
 const $ = s => document.querySelector(s);
-const show = i => { document.querySelectorAll('.scene').forEach(s => s.classList.remove('on')); $('#s'+i).classList.add('on'); onEnter[i] && onEnter[i](); };
+const show = i => { if (i==='L') { document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on')); $('#sL').classList.add('on'); return; } document.querySelectorAll('.scene').forEach(s => s.classList.remove('on')); $('#s'+i).classList.add('on'); onEnter[i] && onEnter[i](); };
 document.addEventListener('click', e => { const n = e.target.closest('[data-next]'); if (n) show(+n.dataset.next); });
 $('#gateName').textContent = CONFIG.panggilan;
-if (/^#s\d$/.test(location.hash)) setTimeout(()=>show(+location.hash[2]),300);
+
 
 /* ---------- stars ---------- */
 const sc = $('#stars'), sx = sc.getContext('2d'); let stars = [];
@@ -298,6 +327,42 @@ $('#env').onclick = async () => {
   for (const ch of txt){ t.textContent += ch; t.parentElement.scrollTop = 1e6; await sleep(ch==='\n'?220:38); }
   $('#toEnd').style.display='inline-block';
 };
+
+/* ---------- kunci waktu ---------- */
+// Waktu buka: 21 Des 2026 00:00:01 WIB. Intip: tambahkan ?k=dnd2112 di link.
+// Tes animasi buka: ?k=dnd2112&tes=10 (terkunci 10 detik).
+const UNLOCK = new Date('2026-12-21T00:00:01+07:00').getTime();
+const Q = new URLSearchParams(location.search);
+const OWNER = Q.get('k') === 'dnd2112';
+let offset = 0;   // selisih jam HP vs jam server, biar ga bisa dicurangi dengan ganti jam HP
+async function syncTime(){
+  try{ const t0=Date.now(); const r=await fetch(location.pathname+'?t='+t0,{method:'HEAD',cache:'no-store'});
+    const d=Date.parse(r.headers.get('date')); if(!isNaN(d)) offset = d + (Date.now()-t0)/2 - Date.now(); }catch(e){}
+}
+const now = () => Date.now() + offset;
+const pad = n => String(n).padStart(2,'0');
+async function startLock(target){
+  show('L');
+  const tick = async () => {
+    let ms = target - now();
+    if (ms <= 0){ $('#sL').classList.add('opening'); $('#lockTitle').textContent='Udah waktunya! 🎉'; $('#lockSub').textContent='';
+      ['cD','cH','cM','cS'].forEach(id=>{ const e=$('#'+id); (e.querySelector('span')||e).textContent = id==='cD'?'0':'00'; });
+      confetti(260); hearts(30); await sleep(2200); show(0); return; }
+    const s=Math.floor(ms/1000), d=Math.floor(s/86400);
+    $('#cD').classList.toggle('hide', d===0); $('#cD span').textContent=d;
+    $('#cH').textContent=pad(Math.floor(s%86400/3600)); $('#cM').textContent=pad(Math.floor(s%3600/60)); $('#cS').textContent=pad(s%60);
+    setTimeout(tick, 1000 - (now()%1000) + 5);
+  };
+  tick();
+  setInterval(syncTime, 60000);
+}
+(async () => {
+  if (/^#s\d$/.test(location.hash)) return setTimeout(()=>show(+location.hash[2]),300);
+  if (OWNER && Q.get('tes')) return startLock(Date.now() + (+Q.get('tes'))*1000);
+  if (OWNER) return show(0);
+  await syncTime();
+  now() >= UNLOCK ? show(0) : startLock(UNLOCK);
+})();
 </script>
 </body>
 </html>
