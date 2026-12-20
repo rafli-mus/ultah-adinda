@@ -204,16 +204,30 @@ const CONFIG = {
     { file: "foto/1.jpg", caption: "grace in every season 𓂃" },
   ],
   surat:
-`Hai Dinda,
+`Haii Dindaa! 🎉🎂
 
-Selamat ulang tahun ya! 🎂
-Semoga di umur yang baru ini kamu makin bahagia, makin sehat, dan semua yang kamu doain pelan-pelan jadi nyata.
+SELAMAT ULANG TAHUN!! 🥳
+Akhirnya hari kamu datang juga, hari di mana kamu boleh jadi pusat dunia seharian penuh, no debat 😤✨
 
-Makasih udah jadi teman yang baik. Kamu tuh orang yang bikin suasana jadi lebih hangat, jadi jangan pernah berubah ya.
+Aku ga tau harus mulai dari mana, jadi aku mulai dari yang paling jujur aja: makasih ya udah jadi teman yang seru, yang baik, dan yang bikin hari-hari biasa jadi ga ngebosenin 🤍
 
-Semoga hari ini penuh senyum, dan tahun ini jadi tahun terbaikmu sejauh ini.
+Btw aku liat-liat IG kamu… ya ampun ini orang jalan-jalannya ga ada obat 😭
+Ke pantai iya 🌊, ngejar air terjun sampe ketemu pelangi iya 🌈, naik gunung iya ⛰️, nembus kabut kawah juga iya ☁️
+Kamu tuh kayak bio kamu sendiri: "grace in every season". Mau panas, hujan, berkabut, tetep cantik, tetep kalem, tetep bersinar ✨
 
-— Rafli ✨`,
+Jadi di umur yang baru ini aku cuma mau doain:
+🌷 semoga sehat terus biar jalan-jalannya makin jauh
+🌷 semoga semua yang lagi kamu perjuangin pelan-pelan jadi nyata
+🌷 semoga hatimu selalu adem, kayak laut sore yang kamu foto itu
+🌷 semoga dikelilingi orang-orang yang sayang sama kamu
+🌷 dan semoga senyummu yang di foto pantai itu ga pernah ilang 😊
+
+Kalau ada hari yang berat, inget ya: kamu udah ngelewatin banyak musim dan kamu tetep berdiri. Kamu hebat, serius.
+
+Udah ah, nanti kepanjangan kayak skripsi 🤭
+Sekali lagi, happy birthday, Dinda! Have the best year ever, dan jangan lupa traktirannya yaa 🍰👀
+
+— dari temanmu, Rafli ✨`,
   quote: "grace in every season 𓂃",
 };
 /* ============================================================== */
@@ -324,7 +338,7 @@ $('#env').onclick = async () => {
   if ($('#env').classList.contains('open')) return;
   $('#env').classList.add('open'); await sleep(900); $('#paper').classList.add('show'); hearts(14);
   const t = $('#typed'), txt = CONFIG.surat; t.textContent='';
-  for (const ch of txt){ t.textContent += ch; t.parentElement.scrollTop = 1e6; await sleep(ch==='\n'?220:38); }
+  for (const ch of txt){ t.textContent += ch; t.parentElement.scrollTop = 1e6; await sleep(ch==='\n'?160:26); }
   $('#toEnd').style.display='inline-block';
 };
 
